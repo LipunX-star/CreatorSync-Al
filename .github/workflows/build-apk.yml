@@ -23,14 +23,14 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
+      - name: Unzip & Build Debug APK
         run: |
-          DIR=$(dirname "$(find . -name settings.gradle -print -quit)")
-          cd "$DIR"
+          unzip -o creatorsync-android-apk.zip -d project
+          cd project
           gradle assembleDebug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: CreatorSync-AI-APK
-          path: "**/app/build/outputs/apk/debug/app-debug.apk"
+          path: project/app/build/outputs/apk/debug/app-debug.apk
